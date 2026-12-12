@@ -1,0 +1,235 @@
+/**
+ * ============================================================
+ * KONFIGURASI PORTOFOLIO - ISNAINI ZULFA RAKHMANIA
+ * ============================================================
+ * Taruh semua foto Anda ke dalam folder `image/` (sejajar dengan
+ * index.html & proyek.html), lalu sesuaikan nama file atau link
+ * Heyzine / Media Sosial di bawah ini.
+ */
+
+window.PORTFOLIO_CONFIG = {
+  profile: {
+    heroTitle: "PORTOFOLIO",
+    heroSubtitle: "A place where ideas become visuals, stories, and experiences.",
+    heroPeriod: "Creative Journey 2024 - 2026",
+    // Isi foto Anda di folder image/ (sejajar dengan index.html & proyek.html)
+    aboutPhoto: "image/tentangsaya.png",
+    skillsPhoto: "image/skillteknik.png",
+    collegeBlazerPhoto: "image/kuliah-blazer.png",
+  },
+
+  // 1. INFOGRAFIS & POSTER (taruh file di folder image/)
+  posters: [
+    {
+      id: "poster-1",
+      title: "Infografis Strategi Desain Pembelajaran",
+      desc: "Infografis visual informatif dengan hierarki tipografi yang jelas untuk media edukasi mahasiswa.",
+      image: "image/poster-1.png",
+      fallbackClass: "art-infografis",
+    },
+    {
+      id: "poster-2",
+      title: "Poster Ucapan Selamat Hari Raya Idul Fitri 1447 H",
+      desc: "Desain poster digital bertema arsitektur masjid malam hari dengan tipografi emas elegan.",
+      image: "image/poster-2.png",
+      fallbackClass: "art-fitri",
+    },
+    {
+      id: "poster-3",
+      title: "Poster Marhaban Ya Ramadan",
+      desc: "Desain poster menyambut bulan suci Ramadan dengan nuansa biru langit malam dan gradasi hangat.",
+      image: "image/poster-3.png",
+      fallbackClass: "art-ramadan",
+    },
+    {
+      id: "poster-4",
+      title: "Poster Eid Mubarak 1446 H",
+      desc: "Poster ucapan Idul Fitri bergaya minimalis terang dengan aksen kaligrafi modern.",
+      image: "image/poster-4.png",
+      fallbackClass: "art-eid",
+    },
+  ],
+
+  // 2. SE-PEN - DESAIN PENGABDIAN PENDIDIKAN HMD TEP 2025
+  sepenPosters: [
+    {
+      id: "sepen-1",
+      title: "OPREC Volunteer Pengabdian Pendidikan 2025",
+      desc: "Poster Open Recruitment Volunteer kegiatan pengabdian masyarakat HMD TEP UM 2025.",
+      image: "image/pdd-1.png",
+      slot: "tall-1",
+    },
+    {
+      id: "sepen-2",
+      title: "Template Live Report Pengabdian Pendidikan",
+      desc: "Frame Instagram Story untuk dokumentasi real-time kegiatan Pengabdian Pendidikan.",
+      image: "image/pdd-2.png",
+      slot: "tall-2",
+    },
+    {
+      id: "sepen-3",
+      title: "Coming Soon Pengabdian Pendidikan 2025",
+      desc: "Teaser feed pengumuman pembukaan rangkaian acara Pengabdian Pendidikan HMD TEP.",
+      image: "image/pdd-3.png",
+      slot: "wide",
+    },
+    {
+      id: "sepen-4",
+      title: "Open Donasi Pengabdian Pendidikan",
+      desc: "Poster ajakan donasi buku dan perlengkapan belajar untuk anak-anak.",
+      image: "image/pdd-4.png",
+      slot: "pair-1",
+    },
+    {
+      id: "sepen-5",
+      title: "Pengabdian Pendidikan HMD TEP 2025",
+      desc: "Poster utama publikasi kegiatan Pengabdian Pendidikan HMD TEP 2025.",
+      image: "image/pdd-5.png",
+      slot: "pair-2",
+    },
+  ],
+
+  // 3. PENGEMBANGAN E-BOOK / E-MODUL (Link Heyzine masing-masing)
+  ebooks: [
+    {
+      id: "emodul-1",
+      title: "Desain & Pengembangan Media Pembelajaran Digital",
+      badge: "E-Modul",
+      theme: "light-blue",
+      coverImage: "image/ebook-1.png",
+      heyzineUrl: "https://heyzine.com/flip-book/96e038c694.html",
+      buttonText: "Lihat E-Modul",
+    },
+    {
+      id: "emodul-2",
+      title: "Gamification dalam Pembelajaran Modern",
+      badge: "E-Book",
+      theme: "dark-navy",
+      coverImage: "image/ebook-2.png",
+      heyzineUrl: "https://heyzine.com/flip-book/2e933fb19d.html",
+      buttonText: "Lihat E-Modul",
+    },
+    {
+      id: "emodul-3",
+      title: "Modul Pelatihan Pengembangan Kompetensi",
+      badge: "E-Modul",
+      theme: "teal-geo",
+      coverImage: "image/ebook-3.png",
+      heyzineUrl: "https://heyzine.com/flip-book/67070f6f03.html",
+      buttonText: "Lihat E-Modul",
+    },
+    {
+      id: "emodul-4",
+      title: "Membangun Kebun Organik di Rumah",
+      badge: "E-Book",
+      theme: "forest-green",
+      coverImage: "image/ebook-4.png",
+      heyzineUrl: "https://heyzine.com/flip-book/4c6c57a5ad.html",
+      buttonText: "Lihat E-Modul",
+    },
+  ],
+
+  // 4. PELATIHAN PERSONAL COLOR FOR SMART STYLING
+  personalColorTraining: {
+    posterImage: "image/pcposter.png",
+    ebookCoverImage: "image/pcmodul.png",
+    lmsTabletImage: "image/pclms.png",
+    heyzineUrl: "https://heyzine.com/flip-book/3cbd22f038.html",
+    buttonText: "Lihat E-Modul",
+    description:
+      "Pelatihan Personal Color Consultation for Smart Styling merupakan proyek perancangan program pelatihan berbasis teknologi yang dirancang untuk membantu peserta mengenali karakter warna personal yang sesuai dengan warna kulit, gaya berpakaian, serta kebutuhan komunikasi visual. Proyek ini mencakup analisis kebutuhan pelatihan, perancangan kurikulum dan modul pembelajaran interaktif, penyusunan media presentasi serta evaluasi pelatihan berbasis LMS guna menciptakan pengalaman belajar yang aplikatif dan menarik.",
+  },
+
+  // 5. PERANCANGAN WEBSITE, LMS & MEDIA PEMBELAJARAN
+  digitalProjects: [
+    {
+      id: "web-mielidi",
+      label: "Website Marketing Produk Ube Puff",
+      image: "image/lms-1.png",
+      screenType: "marketing",
+    },
+    {
+      id: "lms-project",
+      label: "Pengembangan LMS Fotosintesis",
+      url: "",
+      image: "image/lms-2.png",
+      screenType: "lms",
+    },
+    {
+      id: "media-scratch",
+      label: "Media Pembelajaran Scratch",
+      url: "",
+      image: "image/lms-3.png",
+      screenType: "scratch",
+    },
+    {
+      id: "media-interaktif",
+      label: "Media Pembelajaran Delphi-7",
+      url: "",
+      image: "image/lms-4.png",
+      screenType: "windmill",
+    },
+  ],
+
+  // 6. KKN UM-BBM (BELAJAR BERSAMA MASYARAKAT)
+  kkn: {
+    // Tempelkan link video YouTube apa saja di sini (watch?v=..., youtu.be/..., atau embed/...)
+    // Audiens dapat memutar videonya langsung di dalam halaman Proyek!
+    youtubeUrl: "https://youtu.be/7QDOHJk-MXQ?si=EiMMvttFs4m0STMk",
+    instagramUrl: "https://www.instagram.com/",
+    idCardName: "ISNAINI ZULFA R.",
+    idCardRole: "KKN UM-BBM",
+    idCardPhoto: "image/idcard.png",
+    youtubeThumb: "image/kkn-youtube.jpg",
+    phoneFrontImage: "image/kkn-ig-1.jpg",
+    phoneBackImage: "image/kkn-ig-2.jpg",
+    collagePhotos: [
+      { image: "image/kkn-1.jpg", label: "Pembukaan KKN" },
+      { image: "image/kkn-2.jpg", label: "Mengajar SD" },
+      { image: "image/kkn-3.jpg", label: "Sosialisasi UMKM" },
+      { image: "image/kkn-4.jpg", label: "Kerja Bakti Desa" },
+      { image: "image/kkn-5.jpg", label: "Senam Pagi Warga" },
+      { image: "image/kkn-6.jpg", label: "Pojok Baca Anak" },
+      { image: "image/kkn-7.jpg", label: "Pendampingan Digital" },
+      { image: "image/kkn-8.jpg", label: "Lomba 17 Agustus" },
+      { image: "image/kkn-9.jpg", label: "Pelatihan Kreatif" },
+      { image: "image/kkn-10.jpg", label: "Posyandu Remaja" },
+      { image: "image/kkn-11.jpg", label: "Pentas Budaya" },
+      { image: "image/kkn-12.jpg", label: "Penutupan & Perpisahan" },
+    ],
+  },
+
+  // 7. PENGALAMAN KULIAH & ORGANISASI
+  collegeExperience: {
+    collageItems: [
+      { image: "image/kuliah-1.jpg", label: "Sertifikat Pengurus HMD TEP 2024", type: "cert" },
+      { image: "image/kuliah-2.jpg", label: "Rapat Kerja HMD TEP", type: "photo" },
+      { image: "image/kuliah-3.jpg", label: "Sertifikat Panitia Pengabdian", type: "cert" },
+      { image: "image/kuliah-4.jpg", label: "Dokumentasi Fakultas Ilmu Pendidikan", type: "photo" },
+      { image: "image/kuliah-5.jpg", label: "Sertifikat Seminar Nasional", type: "cert" },
+      { image: "image/kuliah-6.jpg", label: "Kegiatan Mahasiswa TEP", type: "photo" },
+      { image: "image/kuliah-7.jpg", label: "Sertifikat Pengurus HMD TEP 2025", type: "cert" },
+      { image: "image/kuliah-8.jpg", label: "Kolaborasi Proyek Perkuliahan", type: "photo" },
+      { image: "image/kuliah-9.jpg", label: "Sertifikat Pelatihan Desain", type: "cert" },
+      { image: "image/kuliah-10.jpg", label: "Workshop Media Pembelajaran", type: "photo" },
+      { image: "image/kuliah-11.jpg", label: "Piagam Apresiasi Kepanitiaan", type: "cert" },
+      { image: "image/kuliah-12.jpg", label: "Momen Kebersamaan Angkatan", type: "photo" },
+    ],
+  },
+
+  // 8. MEDIA SOSIAL DI FOOTER
+  socials: {
+    instagram: {
+      handle: "@isnainizulfa",
+      url: "https://www.instagram.com/isnainizulfa/",
+    },
+    linkedin: {
+      handle: "Isnaini Zulfa",
+      url: "https://www.linkedin.com/in/isnaini-zulfa/",
+    },
+    email: {
+      address: "isnaini.zulfa@gmail.com",
+      url: "mailto:isnaini.zulfa@gmail.com",
+    },
+  },
+};
