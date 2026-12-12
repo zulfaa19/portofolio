@@ -79,7 +79,7 @@
 
       const fallbackHtml = fallbackBodies[item.fallbackClass] || fallbackBodies["art-infografis"];
       const imgHtml = item.image
-        ? `<img class="project-photo-overlay" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.parentElement.classList.add('img-failed'); this.style.display='none'" />`
+        ? `<img class="project-photo-overlay" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('img-failed'); this.style.display='none'" />`
         : "";
 
       card.innerHTML = `
@@ -107,7 +107,7 @@
   const cardMarkup = (item, extraClass, artClass, fallbackInner) => {
     if (!item) return "";
     const imgHtml = item.image
-      ? `<img class="project-photo-overlay" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" onerror="this.parentElement.classList.add('img-failed'); this.style.display='none'" />`
+      ? `<img class="project-photo-overlay" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('img-failed'); this.style.display='none'" />`
       : "";
     return `
       <article class="sepen-card ${extraClass}">
@@ -171,7 +171,7 @@
     wrap.className = "ebook-item";
 
     const imgOverlay = book.coverImage
-      ? `<img class="book-cover-img" src="${escapeHtml(book.coverImage)}" alt="${escapeHtml(book.title)}" loading="lazy" onerror="this.style.display='none'" />`
+      ? `<img class="book-cover-img" src="${escapeHtml(book.coverImage)}" alt="${escapeHtml(book.title)}" loading="lazy" decoding="async" onerror="this.style.display='none'" />`
       : "";
 
     wrap.innerHTML = `
@@ -269,7 +269,7 @@
       card.className = "laptop-card";
 
       const imgOverlay = proj.image
-        ? `<img class="project-photo-overlay" src="${escapeHtml(proj.image)}" alt="${escapeHtml(proj.label)}" loading="lazy" onerror="this.style.display='none'" />`
+        ? `<img class="project-photo-overlay" src="${escapeHtml(proj.image)}" alt="${escapeHtml(proj.label)}" loading="lazy" decoding="async" onerror="this.style.display='none'" />`
         : "";
 
       card.innerHTML = `
