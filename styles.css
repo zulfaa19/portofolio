@@ -447,10 +447,10 @@ a {
 .about-card {
   position: relative;
   display: grid;
-  grid-template-columns: 360px 1fr;
-  gap: 40px;
+  grid-template-columns: 400px 1fr;
+  gap: 10px;
   align-items: center;
-  padding: 36px 40px;
+  padding: 20px;
   border-radius: var(--radius-xl);
   background: linear-gradient(135deg, rgba(255, 224, 238, 0.74), rgba(255, 237, 245, 0.65));
   border: 1px solid rgba(255, 255, 255, 0.85);
@@ -472,9 +472,17 @@ a {
   min-width: 0;
 }
 
+/* Foto dibuat sedikit lebih besar dari kolomnya agar proporsinya sama
+   seperti versi original, tanpa terpotong tepi kartu. */
+.about-photo-inner {
+  height: 446px;
+}
+
 .about-photo-inner img {
-  width: 100%;
+  width: 450px;
+  max-width: none;
   height: auto;
+  margin: -12px 0 0 -28px;
   object-fit: contain;
 }
 
@@ -2063,8 +2071,17 @@ a {
 
   .about-photo-col {
     width: 100%;
-    max-width: 360px;
+    max-width: 380px;
     margin-inline: auto;
+  }
+
+  .about-photo-inner {
+    height: auto;
+  }
+
+  .about-photo-inner img {
+    width: 100%;
+    margin: 0;
   }
 
   .skills-canvas {
