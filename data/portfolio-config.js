@@ -180,7 +180,7 @@ window.PORTFOLIO_CONFIG = {
     idCardName: "ISNAINI ZULFA R.",
     idCardRole: "KKN UM-BBM",
     idCardPhoto: "image/idcard.webp",
-    youtubeThumb: "https://i.ytimg.com/vi/7QDOHJk-MXQ/hqdefault.jpg",
+    youtubeThumb: "https://i.ytimg.com/vi/7QDOHJk-MXQ/maxresdefault.jpg",
     phoneFrontImage: "image/kkn-ig-1.jpg",
     phoneBackImage: "image/kkn-ig-2.jpg",
     collagePhotos: [
