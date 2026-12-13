@@ -475,14 +475,14 @@ a {
 /* Foto dibuat sedikit lebih besar dari kolomnya agar proporsinya sama
    seperti versi original, tanpa terpotong tepi kartu. */
 .about-photo-inner {
-  height: 506px;
+  height: 486px;
 }
 
 .about-photo-inner img {
-  width: 560px;
+  width: 520px;
   max-width: none;
   height: auto;
-  margin: -16px 0 0 -62px;
+  margin: -16px 0 0 -48px;
   object-fit: contain;
 }
 
