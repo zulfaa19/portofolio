@@ -457,8 +457,8 @@ a {
   display: grid;
   grid-template-columns: 350px 1fr;
   gap: 44px;
-  align-items: center;
-  padding: 36px 48px 34px 32px;
+  align-items: end;
+  padding: 36px 48px 0 32px;
   border-radius: 24px;
   background:
     radial-gradient(circle at 14% 24%, rgba(255, 222, 240, 0.62), transparent 40%),
@@ -487,19 +487,30 @@ a {
   min-width: 0;
   position: relative;
   z-index: 3;
+  align-self: end;
   margin-top: -58px;
-  margin-bottom: -14px;
+  margin-bottom: 0;
+  line-height: 0;
+}
+
+.about-photo-inner {
+  overflow: hidden;
+  line-height: 0;
 }
 
 .about-photo-inner img {
   width: 100%;
   height: auto;
+  display: block;
   object-fit: contain;
+  margin-bottom: -13.9%;
 }
 
 .about-text-col {
   position: relative;
   z-index: 2;
+  align-self: center;
+  padding-bottom: 36px;
 }
 
 .about-text-col .pill-heading {
@@ -2353,13 +2364,21 @@ a {
 @media (max-width: 960px) {
   .about-card {
     grid-template-columns: 1fr;
-    padding: 36px 26px;
+    padding: 34px 26px 0;
+    gap: 20px;
+  }
+
+  .about-text-col {
+    order: 1;
+    padding-bottom: 0;
   }
 
   .about-photo-col {
+    order: 2;
     width: 100%;
     max-width: 320px;
-    margin: -36px auto 0;
+    margin: 0 auto;
+    align-self: end;
   }
 
   .skills-canvas {
@@ -2547,3 +2566,62 @@ a {
 .pb-bl { bottom: -6px; left: -6px; }
 .pb-bc { bottom: -6px; left: calc(50% - 5px); }
 .pb-br { bottom: -6px; right: -6px; }
+
+/* ==================== CUSTOM FISH CURSOR & WATER BUBBLE TRAIL ==================== */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+.water-trail-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 99990;
+}
+
+.fish-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 99999;
+  opacity: 0;
+  will-change: transform;
+  transition: opacity 0.14s ease;
+}
+
+.fish-cursor.is-visible {
+  opacity: 1;
+}
+
+.fish-cursor-img {
+  width: 40px;
+  height: 50px;
+  max-width: none;
+  display: block;
+  transform-origin: center center;
+  transform: translate(-7.4px, -3.7px) scaleX(-1);
+  filter: drop-shadow(0 2px 5px rgba(212, 119, 142, 0.35));
+  transition: filter 0.16s ease;
+}
+
+.fish-cursor.is-pointer .fish-cursor-img {
+  filter: drop-shadow(0 2px 8px rgba(246, 101, 164, 0.58));
+}
+
+.fish-cursor.is-pressed .fish-cursor-img {
+  transform: translate(-7.4px, -3.7px) scaleX(-1) scale(0.92);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .fish-cursor {
+    display: none;
+  }
+}

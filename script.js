@@ -476,6 +476,345 @@
     });
   }
 
+  // ------------------------------------------------------------------
+  // 10. Custom Fish Pointer & Water Bubble Trail
+  // ------------------------------------------------------------------
+  function setupFishWaterCursor() {
+    if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      return;
+    }
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const interactiveSelector =
+      'a, button, [role="button"], .hero-title-wrap, .btn-pink-pill, .btn-heyzine, .nav-pill, .social-pill';
+
+    const canvas = document.createElement("canvas");
+    canvas.className = "water-trail-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.appendChild(canvas);
+
+    const cursorEl = document.createElement("div");
+    cursorEl.className = "fish-cursor";
+    cursorEl.setAttribute("aria-hidden", "true");
+
+    const cursorImg = document.createElement("img");
+    cursorImg.className = "fish-cursor-img";
+    cursorImg.src = "image/cursor.png";
+    cursorImg.alt = "";
+    cursorImg.draggable = false;
+    cursorEl.appendChild(cursorImg);
+    document.body.appendChild(cursorEl);
+
+    const enableCustomCursor = () => {
+      document.documentElement.classList.add("has-custom-cursor");
+    };
+    const disableCustomCursor = () => {
+      document.documentElement.classList.remove("has-custom-cursor");
+      cursorEl.style.display = "none";
+    };
+
+    cursorImg.addEventListener("load", enableCustomCursor, { once: true });
+    cursorImg.addEventListener("error", disableCustomCursor, { once: true });
+    if (cursorImg.complete && cursorImg.naturalWidth > 0) {
+      enableCustomCursor();
+    }
+
+    const ctx = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+
+    function resizeCanvas() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas, { passive: true });
+
+    const MAX_BUBBLES = 95;
+    const ripples = [];
+    const bubbles = [];
+    const droplets = [];
+    let rafId = 0;
+    let lastTime = 0;
+    let hasPrev = false;
+    let prevX = 0;
+    let prevY = 0;
+    let rippleDist = 0;
+    let bubbleDist = 0;
+
+    function spawnRipple(x, y, maxRadius, alpha, colorRgb, lineWidth) {
+      ripples.push({
+        x,
+        y,
+        r: 4,
+        maxR: maxRadius,
+        alpha,
+        colorRgb,
+        lineWidth,
+      });
+      ensureLoop();
+    }
+
+    function spawnBubble(x, y, speedFactor) {
+      if (bubbles.length >= MAX_BUBBLES) bubbles.shift();
+      const isPink = Math.random() < 0.36;
+      const radius = 3 + Math.random() * (8 * (0.75 + 0.35 * speedFactor));
+      bubbles.push({
+        x: x + (Math.random() - 0.5) * 16,
+        y: y + (Math.random() - 0.5) * 14,
+        r: Math.min(radius, 11.5),
+        vx: (Math.random() - 0.5) * 24,
+        vy: -(22 + Math.random() * 34),
+        wobbleAmp: 10 + Math.random() * 14,
+        wobbleFreq: 2.2 + Math.random() * 2.2,
+        phase: Math.random() * Math.PI * 2,
+        age: 0,
+        life: 0.75 + Math.random() * 0.65,
+        tint: isPink ? "pink" : "aqua",
+      });
+    }
+
+    function spawnDroplet(x, y, vx, vy) {
+      if (droplets.length > 60) droplets.shift();
+      droplets.push({
+        x,
+        y,
+        r: 1.4 + Math.random() * 2.2,
+        vx: vx * 0.14 + (Math.random() - 0.5) * 65,
+        vy: vy * 0.14 + (Math.random() - 0.5) * 65 - 12,
+        age: 0,
+        life: 0.35 + Math.random() * 0.28,
+        isPink: Math.random() < 0.4,
+      });
+    }
+
+    function ensureLoop() {
+      if (rafId || !ctx) return;
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function tick(now) {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        const remaining = rp.maxR - rp.r;
+        rp.r += Math.max(18, remaining * 3.4) * dt;
+        const progress = rp.r / rp.maxR;
+        const curAlpha = rp.alpha * Math.pow(1 - Math.min(progress, 1), 1.45);
+        if (progress >= 1 || curAlpha <= 0.01) {
+          ripples.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(${rp.colorRgb}, ${curAlpha.toFixed(3)})`;
+        ctx.lineWidth = rp.lineWidth;
+        ctx.stroke();
+
+        // Subtle inner white/pastel specular arc
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r * 0.86, Math.PI * 1.12, Math.PI * 1.62);
+        ctx.strokeStyle = `rgba(255, 255, 255, ${(curAlpha * 0.85).toFixed(3)})`;
+        ctx.lineWidth = Math.max(1, rp.lineWidth * 0.65);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      for (let i = bubbles.length - 1; i >= 0; i--) {
+        const b = bubbles[i];
+        b.age += dt;
+        if (b.age >= b.life) {
+          bubbles.splice(i, 1);
+          continue;
+        }
+        const t = b.age / b.life;
+        const alpha = t < 0.14 ? t / 0.14 : Math.pow(1 - (t - 0.14) / 0.86, 1.35);
+        b.x += (b.vx + Math.sin(b.phase + b.age * b.wobbleFreq) * b.wobbleAmp) * dt;
+        b.y += b.vy * dt;
+        const r = b.r * (0.85 + 0.25 * Math.sin(Math.min(t * 2, 1) * Math.PI * 0.5));
+
+        const grad = ctx.createRadialGradient(
+          b.x - r * 0.32,
+          b.y - r * 0.34,
+          r * 0.08,
+          b.x,
+          b.y,
+          r
+        );
+        if (b.tint === "pink") {
+          grad.addColorStop(0, `rgba(255, 255, 255, ${(alpha * 0.72).toFixed(3)})`);
+          grad.addColorStop(0.58, `rgba(252, 200, 224, ${(alpha * 0.22).toFixed(3)})`);
+          grad.addColorStop(1, `rgba(246, 138, 186, ${(alpha * 0.44).toFixed(3)})`);
+        } else {
+          grad.addColorStop(0, `rgba(255, 255, 255, ${(alpha * 0.74).toFixed(3)})`);
+          grad.addColorStop(0.58, `rgba(176, 232, 252, ${(alpha * 0.24).toFixed(3)})`);
+          grad.addColorStop(1, `rgba(110, 202, 244, ${(alpha * 0.48).toFixed(3)})`);
+        }
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.strokeStyle =
+          b.tint === "pink"
+            ? `rgba(242, 146, 190, ${(alpha * 0.62).toFixed(3)})`
+            : `rgba(114, 204, 244, ${(alpha * 0.66).toFixed(3)})`;
+        ctx.lineWidth = 1.05;
+        ctx.stroke();
+
+        // Upper-left glossy specular dot
+        ctx.beginPath();
+        ctx.arc(b.x - r * 0.34, b.y - r * 0.34, Math.max(0.9, r * 0.22), 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${(alpha * 0.92).toFixed(3)})`;
+        ctx.fill();
+
+        // Tiny lower-right sparkle
+        ctx.beginPath();
+        ctx.arc(b.x + r * 0.38, b.y + r * 0.32, Math.max(0.6, r * 0.1), 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${(alpha * 0.7).toFixed(3)})`;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      for (let i = droplets.length - 1; i >= 0; i--) {
+        const d = droplets[i];
+        d.age += dt;
+        if (d.age >= d.life) {
+          droplets.splice(i, 1);
+          continue;
+        }
+        const alpha = 1 - d.age / d.life;
+        d.x += d.vx * dt;
+        d.y += d.vy * dt;
+        d.vy += 80 * dt;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r * (0.6 + 0.4 * alpha), 0, Math.PI * 2);
+        ctx.fillStyle = d.isPink
+          ? `rgba(248, 168, 208, ${(alpha * 0.58).toFixed(3)})`
+          : `rgba(138, 218, 250, ${(alpha * 0.62).toFixed(3)})`;
+        ctx.fill();
+      }
+
+      if (ripples.length > 0 || bubbles.length > 0 || droplets.length > 0) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    }
+
+    document.addEventListener(
+      "pointermove",
+      (e) => {
+        if (e.pointerType === "touch") return;
+        const x = e.clientX;
+        const y = e.clientY;
+        cursorEl.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        cursorEl.classList.add("is-visible");
+
+        const target = e.target;
+        const isInteractive = Boolean(
+          target && typeof target.closest === "function" && target.closest(interactiveSelector)
+        );
+        cursorEl.classList.toggle("is-pointer", isInteractive);
+
+        if (reducedMotion || !ctx) return;
+
+        if (!hasPrev) {
+          hasPrev = true;
+          prevX = x;
+          prevY = y;
+          return;
+        }
+
+        const dx = x - prevX;
+        const dy = y - prevY;
+        const dist = Math.hypot(dx, dy);
+        prevX = x;
+        prevY = y;
+        if (dist < 0.5) return;
+
+        const tailX = x + 14;
+        const tailY = y + 18;
+        const speedFactor = Math.min(dist / 24, 1.8);
+
+        rippleDist += dist;
+        if (rippleDist >= 30) {
+          rippleDist = 0;
+          const isPinkRipple = Math.random() < 0.3;
+          spawnRipple(
+            tailX,
+            tailY,
+            24 + Math.random() * 18 + speedFactor * 10,
+            0.46,
+            isPinkRipple ? "244, 162, 202" : "126, 210, 246",
+            1.6
+          );
+        }
+
+        bubbleDist += dist;
+        if (bubbleDist >= 12) {
+          bubbleDist = 0;
+          const count = 1 + Math.floor(Math.random() * 3);
+          for (let i = 0; i < count; i++) {
+            spawnBubble(tailX, tailY, speedFactor);
+          }
+          ensureLoop();
+        }
+
+        if (dist > 18) {
+          const dropCount = dist > 32 ? 2 : 1;
+          for (let i = 0; i < dropCount; i++) {
+            spawnDroplet(tailX, tailY, -dx, -dy);
+          }
+          ensureLoop();
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener(
+      "pointerdown",
+      (e) => {
+        if (e.pointerType === "touch") return;
+        cursorEl.classList.add("is-pressed");
+        if (reducedMotion || !ctx) return;
+        const x = e.clientX;
+        const y = e.clientY;
+        spawnRipple(x, y, 42, 0.56, "126, 210, 246", 2);
+        spawnRipple(x, y, 28, 0.5, "246, 152, 198", 1.5);
+        for (let i = 0; i < 4; i++) {
+          spawnBubble(x + 8, y + 10, 1.1);
+        }
+        ensureLoop();
+      },
+      { passive: true }
+    );
+
+    const clearPressed = () => cursorEl.classList.remove("is-pressed");
+    document.addEventListener("pointerup", clearPressed, { passive: true });
+    document.documentElement.addEventListener("mouseleave", () => {
+      cursorEl.classList.remove("is-visible");
+      hasPrev = false;
+    });
+    window.addEventListener("blur", () => {
+      clearPressed();
+      cursorEl.classList.remove("is-visible");
+      hasPrev = false;
+    });
+  }
+
   // Initialize
   hydrateProfile();
   hydrateCarousels();
@@ -487,4 +826,5 @@
   setupHeroLightReplay();
   setupScrollAnimations();
   setupLightbox();
+  setupFishWaterCursor();
 })();
