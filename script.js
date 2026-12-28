@@ -536,8 +536,8 @@
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas, { passive: true });
 
-    const MAX_BUBBLES = 48;
-    const MAX_SPARKLES = 42;
+    const MAX_BUBBLES = 38;
+    const MAX_SPARKLES = 36;
     const ripples = [];
     const bubbles = [];
     const sparkles = [];
@@ -567,18 +567,18 @@
       if (bubbles.length >= MAX_BUBBLES) bubbles.shift();
       const roll = Math.random();
       const tint = roll < 0.34 ? "pink" : roll < 0.68 ? "pearl" : "aqua";
-      const radius = 2.2 + Math.random() * (4.8 * (0.78 + 0.24 * speedFactor));
+      const radius = 2.0 + Math.random() * (4.0 * (0.78 + 0.22 * speedFactor));
       bubbles.push({
         x: x + (Math.random() - 0.5) * 14,
         y: y + (Math.random() - 0.5) * 12,
-        r: Math.min(radius, 7.2),
+        r: Math.min(radius, 6.2),
         vx: (Math.random() - 0.5) * 14,
         vy: -(16 + Math.random() * 22),
         wobbleAmp: 6 + Math.random() * 8,
         wobbleFreq: 1.9 + Math.random() * 1.6,
         phase: Math.random() * Math.PI * 2,
-        blinkFreq: 5.5 + Math.random() * 4.5,
-        hasStarGlint: Math.random() < 0.55,
+        blinkFreq: 6.0 + Math.random() * 4.5,
+        hasStarGlint: Math.random() < 0.7,
         age: 0,
         life: 0.72 + Math.random() * 0.52,
         tint,
@@ -588,10 +588,10 @@
     function spawnSparkle(x, y, scaleBoost = 1, burst = false) {
       if (sparkles.length >= MAX_SPARKLES) sparkles.shift();
       const palette = [
-        { core: "255, 255, 255", glow: "255, 240, 200" }, // diamond champagne
-        { core: "255, 250, 253", glow: "246, 184, 214" }, // soft rose pearl
-        { core: "250, 254, 255", glow: "178, 224, 248" }, // frosted aqua
-        { core: "255, 252, 236", glow: "242, 218, 148" }, // refined gold
+        { body: "218, 172, 74", glow: "242, 206, 122", core: "255, 255, 255" }, // champagne gold
+        { body: "228, 108, 158", glow: "246, 174, 206", core: "255, 255, 255" }, // rose pearl
+        { body: "102, 162, 224", glow: "168, 214, 246", core: "255, 255, 255" }, // ice sapphire
+        { body: "54, 152, 104", glow: "152, 220, 186", core: "255, 255, 255" },  // refined emerald
       ];
       const tone = palette[Math.floor(Math.random() * palette.length)];
       const angle = Math.random() * Math.PI * 2;
@@ -599,12 +599,12 @@
       sparkles.push({
         x: x + (Math.random() - 0.5) * (burst ? 14 : 20),
         y: y + (Math.random() - 0.5) * (burst ? 14 : 18),
-        size: (3.2 + Math.random() * 4.2) * scaleBoost,
+        size: (3.4 + Math.random() * 4.4) * scaleBoost,
         vx: Math.cos(angle) * burstSpeed,
         vy: Math.sin(angle) * burstSpeed - (burst ? 6 : 10),
         rot: Math.random() * Math.PI,
-        vRot: (Math.random() - 0.5) * 1.6,
-        blinkFreq: 6.5 + Math.random() * 5.5,
+        vRot: (Math.random() - 0.5) * 0.9,
+        blinkFreq: 6.5 + Math.random() * 5.0,
         phase: Math.random() * Math.PI * 2,
         age: 0,
         life: (burst ? 0.58 : 0.65) + Math.random() * 0.42,
@@ -612,21 +612,20 @@
       });
     }
 
-    function drawFourPointStar(cx, cy, outerR, innerR, rotation) {
+    function drawFourPointStar(cx, cy, outerR, rotation) {
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(rotation);
       ctx.beginPath();
       for (let i = 0; i < 4; i++) {
         const a = (i * Math.PI) / 2;
-        const nextA = a + Math.PI / 4;
+        const nextA = ((i + 1) * Math.PI) / 2;
         const ox = Math.cos(a) * outerR;
         const oy = Math.sin(a) * outerR;
-        const ix = Math.cos(nextA) * innerR;
-        const iy = Math.sin(nextA) * innerR;
+        const nx = Math.cos(nextA) * outerR;
+        const ny = Math.sin(nextA) * outerR;
         if (i === 0) ctx.moveTo(ox, oy);
-        else ctx.lineTo(ox, oy);
-        ctx.quadraticCurveTo(0, 0, ix, iy);
+        ctx.quadraticCurveTo(0, 0, nx, ny);
       }
       ctx.closePath();
       ctx.restore();
@@ -680,7 +679,7 @@
         }
         const t = b.age / b.life;
         const alpha = t < 0.16 ? t / 0.16 : Math.pow(1 - (t - 0.16) / 0.84, 1.45);
-        const blink = 0.45 + 0.55 * Math.abs(Math.sin(b.phase + b.age * b.blinkFreq));
+        const blink = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(b.phase + b.age * b.blinkFreq), 2);
         b.x += (b.vx + Math.sin(b.phase + b.age * b.wobbleFreq) * b.wobbleAmp) * dt;
         b.y += b.vy * dt;
         const r = b.r * (0.86 + 0.18 * Math.sin(Math.min(t * 2, 1) * Math.PI * 0.5));
@@ -714,10 +713,10 @@
         ctx.fill();
         ctx.strokeStyle =
           b.tint === "pink"
-            ? `rgba(236, 162, 198, ${(alpha * 0.48).toFixed(3)})`
+            ? `rgba(236, 162, 198, ${(alpha * 0.56).toFixed(3)})`
             : b.tint === "pearl"
-              ? `rgba(232, 212, 168, ${(alpha * 0.5).toFixed(3)})`
-              : `rgba(146, 208, 238, ${(alpha * 0.5).toFixed(3)})`;
+              ? `rgba(222, 196, 138, ${(alpha * 0.58).toFixed(3)})`
+              : `rgba(130, 196, 232, ${(alpha * 0.56).toFixed(3)})`;
         ctx.lineWidth = 0.85;
         ctx.stroke();
 
@@ -728,12 +727,21 @@
         ctx.fill();
 
         // Twinkling mini blink star on bubble rim
-        if (b.hasStarGlint && r >= 3.8) {
+        if (b.hasStarGlint && r >= 3.2) {
           const sx = b.x - r * 0.42;
           const sy = b.y - r * 0.42;
-          const sr = r * (0.34 + 0.24 * blink);
-          drawFourPointStar(sx, sy, sr, sr * 0.22, 0);
-          ctx.fillStyle = `rgba(255, 255, 255, ${(alpha * blink * 0.92).toFixed(3)})`;
+          const sr = r * (0.38 + 0.34 * blink);
+          const glintRgb =
+            b.tint === "pink"
+              ? "228, 108, 158"
+              : b.tint === "pearl"
+                ? "218, 172, 74"
+                : "102, 162, 224";
+          drawFourPointStar(sx, sy, sr, 0);
+          ctx.fillStyle = `rgba(${glintRgb}, ${(alpha * blink * 0.85).toFixed(3)})`;
+          ctx.fill();
+          drawFourPointStar(sx, sy, sr * 0.48, 0);
+          ctx.fillStyle = `rgba(255, 255, 255, ${(alpha * blink * 0.98).toFixed(3)})`;
           ctx.fill();
         }
         ctx.restore();
@@ -749,7 +757,8 @@
         }
         const t = sp.age / sp.life;
         const envelope = Math.sin(t * Math.PI);
-        const blinkPulse = 0.28 + 0.72 * Math.pow(Math.abs(Math.sin(sp.phase + sp.age * sp.blinkFreq)), 1.4);
+        const blinkWave = Math.pow(0.5 + 0.5 * Math.sin(sp.phase + sp.age * sp.blinkFreq), 2.2);
+        const blinkPulse = 0.2 + 0.8 * blinkWave;
         const alpha = envelope * blinkPulse;
         const curSize = sp.size * (0.55 + 0.55 * envelope) * (0.72 + 0.28 * blinkPulse);
 
@@ -761,17 +770,22 @@
 
         ctx.save();
         // Soft ambient glow behind the blink star
-        const halo = ctx.createRadialGradient(sp.x, sp.y, 0, sp.x, sp.y, curSize * 1.45);
-        halo.addColorStop(0, `rgba(${sp.tone.glow}, ${(alpha * 0.62).toFixed(3)})`);
+        const halo = ctx.createRadialGradient(sp.x, sp.y, 0, sp.x, sp.y, curSize * 1.55);
+        halo.addColorStop(0, `rgba(${sp.tone.glow}, ${(alpha * 0.42).toFixed(3)})`);
         halo.addColorStop(1, `rgba(${sp.tone.glow}, 0)`);
         ctx.beginPath();
-        ctx.arc(sp.x, sp.y, curSize * 1.45, 0, Math.PI * 2);
+        ctx.arc(sp.x, sp.y, curSize * 1.55, 0, Math.PI * 2);
         ctx.fillStyle = halo;
         ctx.fill();
 
-        // Crisp 4-point blinking star
-        drawFourPointStar(sp.x, sp.y, curSize, curSize * 0.2, sp.rot);
-        ctx.fillStyle = `rgba(${sp.tone.core}, ${(alpha * 0.95).toFixed(3)})`;
+        // Symmetrical tinted 4-point star for contrast on light and dark backgrounds
+        drawFourPointStar(sp.x, sp.y, curSize, sp.rot);
+        ctx.fillStyle = `rgba(${sp.tone.body}, ${(alpha * 0.92).toFixed(3)})`;
+        ctx.fill();
+
+        // Inner bright pinpoint 4-point highlight
+        drawFourPointStar(sp.x, sp.y, curSize * 0.48, sp.rot);
+        ctx.fillStyle = `rgba(${sp.tone.core}, ${(alpha * 0.98).toFixed(3)})`;
         ctx.fill();
         ctx.restore();
       }
@@ -819,21 +833,21 @@
         const speedFactor = Math.min(dist / 26, 1.5);
 
         rippleDist += dist;
-        if (rippleDist >= 46) {
+        if (rippleDist >= 52) {
           rippleDist = 0;
           const isPinkRipple = Math.random() < 0.42;
           spawnRipple(
             tailX,
             tailY,
             20 + Math.random() * 14 + speedFactor * 6,
-            0.30,
+            0.26,
             isPinkRipple ? "240, 174, 206" : "154, 212, 240",
-            1.1
+            0.95
           );
         }
 
         bubbleDist += dist;
-        if (bubbleDist >= 20) {
+        if (bubbleDist >= 22) {
           bubbleDist = 0;
           const count = Math.random() < 0.4 ? 2 : 1;
           for (let i = 0; i < count; i++) {
@@ -843,7 +857,7 @@
         }
 
         sparkleDist += dist;
-        if (sparkleDist >= 24) {
+        if (sparkleDist >= 22) {
           sparkleDist = 0;
           spawnSparkle(tailX, tailY, isInteractive ? 1.15 : 0.95, false);
           ensureLoop();
