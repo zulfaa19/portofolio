@@ -45,6 +45,72 @@
   }
 
   // ------------------------------------------------------------------
+  // 1b. Render Desain Carousel (proyek.html)
+  // ------------------------------------------------------------------
+  function hydrateCarousels() {
+    const wrap = document.getElementById("carousel-showcase");
+    const data = cfg.carousels;
+    if (!wrap || !data) return;
+
+    const renderCards = (items, ratioClass, themeClass) => {
+      if (!Array.isArray(items)) return "";
+      return items
+        .map((item, idx) => {
+          const num = String(idx + 1).padStart(2, "0");
+          const imgHtml = item.image
+            ? `<img class="project-photo-overlay" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title || `Carousel ${num}`)}" loading="lazy" onerror="this.parentElement.classList.add('img-failed'); this.style.display='none'" />`
+            : "";
+          return `
+            <article class="carousel-card">
+              <div class="carousel-art ${ratioClass} ${themeClass} ${item.image ? "has-img" : "img-failed"}">
+                ${imgHtml}
+                <div class="carousel-fallback">
+                  <span class="cf-num">${num}</span>
+                  <strong class="cf-title">${escapeHtml(item.title || `Slide ${num}`)}</strong>
+                  <small class="cf-file">${escapeHtml(item.image || "")}</small>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    };
+
+    const handHtml = data.handMockup
+      ? `
+        <div class="carousel-hand-mockup">
+          <img src="${escapeHtml(data.handMockup)}" alt="Preview Carousel pada Smartphone"
+            loading="lazy" onerror="this.parentElement.style.display='none'" />
+        </div>
+      `
+      : "";
+
+    wrap.innerHTML = `
+      <div class="carousel-top-grid">
+        ${renderCards(data.topRow, "carousel-square", "theme-teal")}
+      </div>
+
+      <div class="carousel-bottom-split">
+        <div class="carousel-left-grid">
+          ${renderCards(data.bottomLeft, "carousel-portrait", "theme-pastel")}
+        </div>
+
+        <div class="carousel-right-stack">
+          <div class="carousel-right-grid carousel-right-top">
+            ${renderCards(data.bottomRightTop, "carousel-square", "theme-emerald")}
+          </div>
+
+          <div class="carousel-right-grid carousel-right-bottom">
+            ${renderCards(data.bottomRightBottom, "carousel-square", "theme-navy")}
+          </div>
+
+          ${handHtml}
+        </div>
+      </div>
+    `;
+  }
+
+  // ------------------------------------------------------------------
   // 2. Render Infografis & Poster (proyek.html)
   // ------------------------------------------------------------------
   function hydratePosters() {
@@ -412,6 +478,7 @@
 
   // Initialize
   hydrateProfile();
+  hydrateCarousels();
   hydratePosters();
   hydrateSepen();
   hydrateEbooks();

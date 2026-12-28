@@ -18,6 +18,53 @@ window.PORTFOLIO_CONFIG = {
     collegeBlazerPhoto: "image/kuliah-blazer.png",
   },
 
+  // 0. DESAIN CAROUSEL (taruh file di folder image/)
+  carousels: {
+    // Atas: 4 kolom x 2 baris (8 slide rasio 1:1)
+    topRow: [
+      { id: "carousel-1", title: "Menjadi Lebih Luar Biasa", image: "image/imagecarousel-1.webp" },
+      { id: "carousel-2", title: "Beri Diri Waktu dan Ruang untuk Eksplorasi", image: "image/imagecarousel-2.webp" },
+      { id: "carousel-3", title: "Ide Yang Menumbuhkan Branding", image: "image/imagecarousel-3.webp" },
+      { id: "carousel-4", title: "Bangkit dan Mulai Lagi Langkahmu", image: "image/imagecarousel-4.webp" },
+      { id: "carousel-5", title: "Jelajahi Kreativitas-Mu", image: "image/imagecarousel-5.webp" },
+      { id: "carousel-6", title: "Kreatif Webinar dan Workshop", image: "image/imagecarousel-6.webp" },
+      { id: "carousel-7", title: "Upgrade Dirimu Menuju Kesuksesan", image: "image/imagecarousel-7.webp" },
+      { id: "carousel-8", title: "Menggali Potensi Untuk Berfikir Kreatif", image: "image/imagecarousel-8.webp" },
+    ],
+    // Bawah Kiri: 3 kolom x 3 baris (9 slide rasio 4:5)
+    bottomLeft: [
+      { id: "carousel-left-1", title: "Tidak Semua Skill Harus Kamu Kuasai", image: "image/imagecarousel-left-1.webp" },
+      { id: "carousel-left-2", title: "Sering Kali Kita Belajar Karna Ikut-Ikutan", image: "image/imagecarousel-left-2.webp" },
+      { id: "carousel-left-3", title: "Sebenarnya Apa yang Kamu Butuhkan", image: "image/imagecarousel-left-3.webp" },
+      { id: "carousel-left-4", title: "Tentukan Arah yang Ingin Kamu Capai", image: "image/imagecarousel-left-4.webp" },
+      { id: "carousel-left-5", title: "Kenali Kemampuan yang Sudah Kamu Miliki", image: "image/imagecarousel-left-5.webp" },
+      { id: "carousel-left-6", title: "Temukan Kemampuan yang Masih Perlu Dikembangkan", image: "image/imagecarousel-left-6.webp" },
+      { id: "carousel-left-7", title: "Apa yang Paling Relevan", image: "image/imagecarousel-left-7.webp" },
+      { id: "carousel-left-8", title: "Sebagai Contoh", image: "image/imagecarousel-left-8.webp" },
+      { id: "carousel-left-9", title: "Bukan Tentang Bisa Semuanya", image: "image/imagecarousel-left-9.webp" },
+    ],
+    // Bawah Kanan Atas: 3 kolom x 2 baris (6 slide rasio 1:1)
+    bottomRightTop: [
+      { id: "carousel-rt-1", title: "Bangun Growth Mindset Untuk Sukses", image: "image/imagecarousel-rt-1.webp" },
+      { id: "carousel-rt-2", title: "Strategi Marketing & Komunikasi", image: "image/imagecarousel-rt-2.webp" },
+      { id: "carousel-rt-3", title: "Pengembangan Pola Pikir", image: "image/imagecarousel-rt-3.webp" },
+      { id: "carousel-rt-4", title: "Ciri Seseorang yang Mempunyai Growth Mindset", image: "image/imagecarousel-rt-4.webp" },
+      { id: "carousel-rt-5", title: "Ilustrasi Growth Mindset", image: "image/imagecarousel-rt-5.webp" },
+      { id: "carousel-rt-6", title: "Follow dan Share ke Teman-Teman Kamu", image: "image/imagecarousel-rt-6.webp" },
+    ],
+    // Bawah Kanan Bawah: 3 kolom x 2 baris (6 slide rasio 1:1)
+    bottomRightBottom: [
+      { id: "carousel-rb-1", title: "10 Responsive Web Design", image: "image/imagecarousel-rb-1.webp" },
+      { id: "carousel-rb-2", title: "Pahami Kiat Strategi Business Marketing Expert", image: "image/imagecarousel-rb-2.webp" },
+      { id: "carousel-rb-3", title: "Optimalkan Bahasa Tubuh Dalam Public Speaking", image: "image/magecarousel-rb-3.webp" },
+      { id: "carousel-rb-4", title: "Apa Itu Business Marketing Expert", image: "image/imagecarousel-rb-4.webp" },
+      { id: "carousel-rb-5", title: "Development Harus Tau 10 Hal Ini", image: "image/imagecarousel-rb-5.webp" },
+      { id: "carousel-rb-6", title: "Follow dan Share ke Teman-Teman Kamu", image: "image/magecarousel-rb-6.webp" },
+    ],
+    // Mockup tangan memegang HP di pojok kanan bawah
+    handMockup: "image/MockUpcaraousel1-1.webp",
+  },
+
   // 1. INFOGRAFIS & POSTER (taruh file di folder image/)
   posters: [
     {
